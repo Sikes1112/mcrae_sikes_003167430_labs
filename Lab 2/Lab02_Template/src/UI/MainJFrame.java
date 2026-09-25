@@ -47,9 +47,9 @@ public class MainJFrame extends javax.swing.JFrame {
         splitPane.setDividerLocation(160);
         splitPane.setPreferredSize(new java.awt.Dimension(800, 650));
 
-        btnCreate.setText("Create Vital Sign");
+        btnCreate.setText("Create Vital");
 
-        btnView.setText("View Vital Sign");
+        btnView.setText("View Vital");
         btnView.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnViewActionPerformed(evt);

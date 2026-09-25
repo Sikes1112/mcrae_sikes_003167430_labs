@@ -86,12 +86,12 @@
           <SubComponents>
             <Component class="javax.swing.JButton" name="btnCreate">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Create Vital Sign"/>
+                <Property name="text" type="java.lang.String" value="Create Vital"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="btnView">
               <Properties>
-                <Property name="text" type="java.lang.String" value="View Vital Sign"/>
+                <Property name="text" type="java.lang.String" value="View Vital"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnViewActionPerformed"/>
