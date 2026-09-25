@@ -6,6 +6,7 @@ package UI;
 
 import Model.VitalSign;
 import Model.VitalSignHistory;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -82,6 +83,11 @@ public class ViewJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(tblVitalSigns);
 
         btnView.setText("View");
+        btnView.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnViewActionPerformed(evt);
+            }
+        });
 
         btnDelete.setText("Delete");
 
@@ -193,6 +199,22 @@ public class ViewJPanel extends javax.swing.JPanel {
     private void chkIsConsciousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIsConsciousActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_chkIsConsciousActionPerformed
+
+    private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
+        int selectedRow = tblVitalSigns.getSelectedRow();
+
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a row to view.");
+            return;
+        }
+
+        VitalSign vitalSign = history.getHistory().get(selectedRow);
+        txtDate.setText(vitalSign.getDate());
+        txtTemperature.setText(String.valueOf(vitalSign.getTemperature()));
+        txtBloodPressure.setText(String.valueOf(vitalSign.getBloodPressure()));
+        txtPulse.setText(String.valueOf(vitalSign.getPulse()));
+        chkIsConscious.setSelected(vitalSign.getIsConcious());
+    }//GEN-LAST:event_btnViewActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
