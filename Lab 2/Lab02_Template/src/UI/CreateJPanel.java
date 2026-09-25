@@ -38,6 +38,7 @@ public class CreateJPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -48,7 +49,8 @@ public class CreateJPanel extends javax.swing.JPanel {
         txtTemperature = new javax.swing.JTextField();
         txtBloodPressure = new javax.swing.JTextField();
         txtPulse = new javax.swing.JTextField();
-        chkIsConscious = new javax.swing.JCheckBox();
+        btnYes = new javax.swing.JRadioButton();
+        btnNo = new javax.swing.JRadioButton();
         btnSave = new javax.swing.JButton();
 
         jLabel1.setText("Create Vital Sign");
@@ -61,7 +63,7 @@ public class CreateJPanel extends javax.swing.JPanel {
 
         jLabel5.setText("Pulse:");
 
-        jLabel6.setText("Is Conscious:");
+        jLabel6.setText("Conscious Status:");
 
         txtBloodPressure.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -69,11 +71,11 @@ public class CreateJPanel extends javax.swing.JPanel {
             }
         });
 
-        chkIsConscious.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chkIsConsciousActionPerformed(evt);
-            }
-        });
+        buttonGroup1.add(btnYes);
+        btnYes.setText("Yes");
+
+        buttonGroup1.add(btnNo);
+        btnNo.setText("No");
 
         btnSave.setText("Save");
 
@@ -85,16 +87,20 @@ public class CreateJPanel extends javax.swing.JPanel {
                 .addContainerGap(107, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(btnSave)
-                        .addGap(149, 149, 149))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtBloodPressure))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel6)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(btnYes)
+                                            .addComponent(btnNo)))
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                         .addGroup(layout.createSequentialGroup()
                                             .addComponent(jLabel5)
@@ -107,13 +113,11 @@ public class CreateJPanel extends javax.swing.JPanel {
                                         .addGroup(layout.createSequentialGroup()
                                             .addComponent(jLabel3)
                                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                            .addComponent(txtTemperature)))
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(jLabel6)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(chkIsConscious))))
-                        .addGap(130, 130, 130))))
+                                            .addComponent(txtTemperature))))))
+                        .addGap(130, 130, 130))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnSave)
+                        .addGap(155, 155, 155))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -139,10 +143,12 @@ public class CreateJPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(chkIsConscious))
+                    .addComponent(btnYes))
+                .addGap(5, 5, 5)
+                .addComponent(btnNo)
                 .addGap(18, 18, 18)
                 .addComponent(btnSave)
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -150,16 +156,17 @@ public class CreateJPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBloodPressureActionPerformed
 
-    private void chkIsConsciousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIsConsciousActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkIsConsciousActionPerformed
-
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {
         String date = txtDate.getText();
         Float temperature = Float.parseFloat(txtTemperature.getText());
         Double bloodPressure = Double.parseDouble(txtBloodPressure.getText());
         Integer pulse = Integer.parseInt(txtPulse.getText());
-        Boolean isConcious = chkIsConscious.isSelected();
+        boolean isConcious;
+        if (btnYes.isSelected()) {
+            isConcious = true;
+        } else {
+            isConcious = false;
+        }
 
         VitalSign vital = history.addNewVital();
         vital.setDate(date);
@@ -174,13 +181,15 @@ public class CreateJPanel extends javax.swing.JPanel {
         txtTemperature.setText("");
         txtBloodPressure.setText("");
         txtPulse.setText("");
-        chkIsConscious.setSelected(false);
+        buttonGroup1.clearSelection();
     }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JRadioButton btnNo;
     private javax.swing.JButton btnSave;
-    private javax.swing.JCheckBox chkIsConscious;
+    private javax.swing.JRadioButton btnYes;
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
