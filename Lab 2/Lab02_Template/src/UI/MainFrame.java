@@ -4,17 +4,22 @@
  */
 package UI;
 
+import Model.VitalSignHistory;
+
 /**
  *
  * @author sikesmcrae
  */
 public class MainFrame extends javax.swing.JFrame {
 
+    VitalSignHistory history;
+
     /**
      * Creates new form MainFrame
      */
     public MainFrame() {
         initComponents();
+        history = new VitalSignHistory();
     }
 
     /**
