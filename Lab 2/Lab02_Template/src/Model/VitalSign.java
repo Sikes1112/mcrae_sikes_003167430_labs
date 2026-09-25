@@ -11,10 +11,10 @@ package Model;
 public class VitalSign {
     //Basic vital signs
     String date;
-    Float temperature;
-    Double bloodPressure;
-    Integer pulse;
-    Boolean isConcious;
+    float temperature;
+    double bloodPressure;
+    int pulse;
+    boolean isConcious;
 
     public String getDate() {
         return date;
@@ -24,35 +24,35 @@ public class VitalSign {
         this.date = date;
     }
 
-    public Float getTemperature() {
+    public float getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(Float temperature) {
+    public void setTemperature(float temperature) {
         this.temperature = temperature;
     }
 
-    public Double getBloodPressure() {
+    public double getBloodPressure() {
         return bloodPressure;
     }
 
-    public void setBloodPressure(Double bloodPressure) {
+    public void setBloodPressure(double bloodPressure) {
         this.bloodPressure = bloodPressure;
     }
 
-    public Integer getPulse() {
+    public int getPulse() {
         return pulse;
     }
 
-    public void setPulse(Integer pulse) {
+    public void setPulse(int pulse) {
         this.pulse = pulse;
     }
 
-    public Boolean getIsConcious() {
+    public boolean getIsConcious() {
         return isConcious;
     }
 
-    public void setIsConcious(Boolean isConcious) {
+    public void setIsConcious(boolean isConcious) {
         this.isConcious = isConcious;
     }
     
