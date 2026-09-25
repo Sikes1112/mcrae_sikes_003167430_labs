@@ -33,7 +33,7 @@ public class ViewJPanel extends javax.swing.JPanel {
         for (int i = 0; i < history.getHistory().size(); i++) {
             VitalSign vitalSign = history.getHistory().get(i);
             Object[] row = new Object[5];
-            row[0] = vitalSign.getDate();
+            row[0] = vitalSign;
             row[1] = vitalSign.getTemperature();
             row[2] = vitalSign.getBloodPressure();
             row[3] = vitalSign.getPulse();
@@ -60,12 +60,12 @@ public class ViewJPanel extends javax.swing.JPanel {
         txtTemperature = new javax.swing.JTextField();
         txtBloodPressure = new javax.swing.JTextField();
         txtPulse = new javax.swing.JTextField();
-        chkIsConscious = new javax.swing.JCheckBox();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
 
         jLabel1.setText("View Vital Sign History");
 
@@ -77,7 +77,7 @@ public class ViewJPanel extends javax.swing.JPanel {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Date", "Temperature", "Blood Pressure", "Pulse", "Is Conscious"
+                "Date", "Temperature", "Blood Pressure", "Pulse", "Conscious Status"
             }
         ));
         jScrollPane1.setViewportView(tblVitalSigns);
@@ -102,12 +102,6 @@ public class ViewJPanel extends javax.swing.JPanel {
             }
         });
 
-        chkIsConscious.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chkIsConsciousActionPerformed(evt);
-            }
-        });
-
         jLabel2.setText("Date:");
 
         jLabel3.setText("Temperature: ");
@@ -116,7 +110,7 @@ public class ViewJPanel extends javax.swing.JPanel {
 
         jLabel5.setText("Pulse:");
 
-        jLabel6.setText("Is Conscious:");
+        jLabel6.setText("Conscious Status:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -137,10 +131,6 @@ public class ViewJPanel extends javax.swing.JPanel {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(txtPulse, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(chkIsConscious))
-                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(btnView)
                                         .addGap(18, 18, 18)
                                         .addComponent(btnDelete))
@@ -155,7 +145,11 @@ public class ViewJPanel extends javax.swing.JPanel {
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel4)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtBloodPressure))))
+                                        .addComponent(txtBloodPressure))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel6)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(110, 110, 110)
                                 .addComponent(jLabel1)))
@@ -192,18 +186,14 @@ public class ViewJPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(chkIsConscious))
-                .addContainerGap(29, Short.MAX_VALUE))
+                    .addComponent(lblStatus))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtBloodPressureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBloodPressureActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBloodPressureActionPerformed
-
-    private void chkIsConsciousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIsConsciousActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkIsConsciousActionPerformed
 
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
         int selectedRow = tblVitalSigns.getSelectedRow();
@@ -213,12 +203,19 @@ public class ViewJPanel extends javax.swing.JPanel {
             return;
         }
 
-        VitalSign vitalSign = history.getHistory().get(selectedRow);
-        txtDate.setText(vitalSign.getDate());
-        txtTemperature.setText(String.valueOf(vitalSign.getTemperature()));
-        txtBloodPressure.setText(String.valueOf(vitalSign.getBloodPressure()));
-        txtPulse.setText(String.valueOf(vitalSign.getPulse()));
-        chkIsConscious.setSelected(vitalSign.getIsConcious());
+        DefaultTableModel model = (DefaultTableModel) tblVitalSigns.getModel();
+        VitalSign selectedVital = (VitalSign) model.getValueAt(selectedRow, 0);
+
+        txtDate.setText(selectedVital.getDate());
+        txtTemperature.setText(String.valueOf(selectedVital.getTemperature()));
+        txtBloodPressure.setText(String.valueOf(selectedVital.getBloodPressure()));
+        txtPulse.setText(String.valueOf(selectedVital.getPulse()));
+
+        if (selectedVital.getIsConcious()) {
+            lblStatus.setText("Yes");
+        } else {
+            lblStatus.setText("No");
+        }
     }//GEN-LAST:event_btnViewActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
@@ -229,18 +226,25 @@ public class ViewJPanel extends javax.swing.JPanel {
             return;
         }
 
-        VitalSign selectedVital = history.getHistory().get(selectedRow);
+        DefaultTableModel model = (DefaultTableModel) tblVitalSigns.getModel();
+        VitalSign selectedVital = (VitalSign) model.getValueAt(selectedRow, 0);
+
         history.deleteVital(selectedVital);
         populateTable();
 
         JOptionPane.showMessageDialog(this, "Vital sign deleted successfully.");
+
+        txtDate.setText("");
+        txtTemperature.setText("");
+        txtBloodPressure.setText("");
+        txtPulse.setText("");
+        lblStatus.setText("");
     }//GEN-LAST:event_btnDeleteActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnView;
-    private javax.swing.JCheckBox chkIsConscious;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -248,6 +252,7 @@ public class ViewJPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JTable tblVitalSigns;
     private javax.swing.JTextField txtBloodPressure;
     private javax.swing.JTextField txtDate;
