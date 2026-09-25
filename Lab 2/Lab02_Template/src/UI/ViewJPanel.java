@@ -90,6 +90,11 @@ public class ViewJPanel extends javax.swing.JPanel {
         });
 
         btnDelete.setText("Delete");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
 
         txtBloodPressure.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -215,6 +220,21 @@ public class ViewJPanel extends javax.swing.JPanel {
         txtPulse.setText(String.valueOf(vitalSign.getPulse()));
         chkIsConscious.setSelected(vitalSign.getIsConcious());
     }//GEN-LAST:event_btnViewActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        int selectedRow = tblVitalSigns.getSelectedRow();
+
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a row to delete.");
+            return;
+        }
+
+        VitalSign selectedVital = history.getHistory().get(selectedRow);
+        history.deleteVital(selectedVital);
+        populateTable();
+
+        JOptionPane.showMessageDialog(this, "Vital sign deleted successfully.");
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
