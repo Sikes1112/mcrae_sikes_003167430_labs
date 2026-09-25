@@ -20,6 +20,11 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame() {
         initComponents();
         history = new VitalSignHistory();
+        btnCreate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateActionPerformed(evt);
+            }
+        });
     }
 
     /**
@@ -107,6 +112,14 @@ public class MainFrame extends javax.swing.JFrame {
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnViewActionPerformed
+
+    private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {
+        CreateJPanel createPanel = new CreateJPanel(history);
+        workArea.removeAll();
+        workArea.add(createPanel);
+        workArea.revalidate();
+        workArea.repaint();
+    }
 
     /**
      * @param args the command line arguments

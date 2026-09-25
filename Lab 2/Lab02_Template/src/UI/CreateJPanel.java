@@ -4,17 +4,29 @@
  */
 package UI;
 
+import Model.VitalSign;
+import Model.VitalSignHistory;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author sikesmcrae
  */
 public class CreateJPanel extends javax.swing.JPanel {
 
+    VitalSignHistory history;
+
     /**
      * Creates new form CreateJPanel
      */
-    public CreateJPanel() {
+    public CreateJPanel(VitalSignHistory history) {
         initComponents();
+        this.history = history;
+        btnSave.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSaveActionPerformed(evt);
+            }
+        });
     }
 
     /**
@@ -140,6 +152,29 @@ public class CreateJPanel extends javax.swing.JPanel {
     private void chkIsConsciousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIsConsciousActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_chkIsConsciousActionPerformed
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {
+        String date = txtDate.getText();
+        Float temperature = Float.parseFloat(txtTemperature.getText());
+        Double bloodPressure = Double.parseDouble(txtBloodPressure.getText());
+        Integer pulse = Integer.parseInt(txtPulse.getText());
+        Boolean isConcious = chkIsConscious.isSelected();
+
+        VitalSign vital = history.addNewVital();
+        vital.setDate(date);
+        vital.setTemperature(temperature);
+        vital.setBloodPressure(bloodPressure);
+        vital.setPulse(pulse);
+        vital.setIsConcious(isConcious);
+
+        JOptionPane.showMessageDialog(this, "Vital Sign added successfully.");
+
+        txtDate.setText("");
+        txtTemperature.setText("");
+        txtBloodPressure.setText("");
+        txtPulse.setText("");
+        chkIsConscious.setSelected(false);
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
