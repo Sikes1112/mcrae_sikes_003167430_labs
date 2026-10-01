@@ -1,9 +1,16 @@
 package UI;
 
+import Model.AccountDirectory;
+import UI.AccountManager.AccountManagerWorkAreaJPanel;
+import java.awt.CardLayout;
+
 public class MainJFrame extends javax.swing.JFrame {
+
+    private AccountDirectory accountDirectory;
 
     public MainJFrame() {
         initComponents();
+        accountDirectory = new AccountDirectory();
     }
 
     /**
@@ -70,7 +77,10 @@ public class MainJFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnOpenAccountManagerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOpenAccountManagerActionPerformed
-        // TODO add your handling code here:
+        AccountManagerWorkAreaJPanel panel = new AccountManagerWorkAreaJPanel(userProcessContainer, accountDirectory);
+        userProcessContainer.add("AccountManagerWorkAreaJPanel", panel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
     }//GEN-LAST:event_btnOpenAccountManagerActionPerformed
 
     public static void main(String args[]) {

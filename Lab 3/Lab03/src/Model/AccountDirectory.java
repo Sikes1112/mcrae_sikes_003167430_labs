@@ -17,4 +17,14 @@ public class AccountDirectory {
     public void setAccounts(ArrayList<Account> accounts) {
         this.accounts = accounts;
     }
+
+    public Account addNewAccount() {
+        Account newAccount = new Account();
+        accounts.add(newAccount);
+        return newAccount;
+    }
+
+    public void deleteAccount(Account account) {
+        accounts.remove(account);
+    }
 }

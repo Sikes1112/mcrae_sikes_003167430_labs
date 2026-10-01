@@ -1,9 +1,18 @@
 package UI.AccountManager;
 
+import Model.AccountDirectory;
+import java.awt.CardLayout;
+import javax.swing.JPanel;
+
 public class AccountManagerWorkAreaJPanel extends javax.swing.JPanel {
 
-    public AccountManagerWorkAreaJPanel() {
+    private JPanel userProcessContainer;
+    private AccountDirectory accountDirectory;
+
+    public AccountManagerWorkAreaJPanel(JPanel userProcessContainer, AccountDirectory accountDirectory) {
         initComponents();
+        this.userProcessContainer = userProcessContainer;
+        this.accountDirectory = accountDirectory;
     }
 
     /**
@@ -55,11 +64,17 @@ public class AccountManagerWorkAreaJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateAccountActionPerformed
-        // TODO add your handling code here:
+        CreateAccountJPanel panel = new CreateAccountJPanel(userProcessContainer, accountDirectory);
+        userProcessContainer.add("CreateAccountJPanel", panel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
     }//GEN-LAST:event_btnCreateAccountActionPerformed
 
     private void btnManageAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageAccountActionPerformed
-        // TODO add your handling code here:
+        ManageAccountsJPanel panel = new ManageAccountsJPanel(userProcessContainer, accountDirectory);
+        userProcessContainer.add("ManageAccountsJPanel", panel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
     }//GEN-LAST:event_btnManageAccountActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

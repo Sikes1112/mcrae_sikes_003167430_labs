@@ -1,9 +1,18 @@
 package UI.AccountManager;
 
+import Model.AccountDirectory;
+import java.awt.CardLayout;
+import javax.swing.JPanel;
+
 public class ManageAccountsJPanel extends javax.swing.JPanel {
 
-    public ManageAccountsJPanel() {
+    private JPanel userProcessContainer;
+    private AccountDirectory accountDirectory;
+
+    public ManageAccountsJPanel(JPanel userProcessContainer, AccountDirectory accountDirectory) {
         initComponents();
+        this.userProcessContainer = userProcessContainer;
+        this.accountDirectory = accountDirectory;
     }
 
     /**
@@ -111,7 +120,9 @@ public class ManageAccountsJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
+        userProcessContainer.remove(this);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.previous(userProcessContainer);
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
