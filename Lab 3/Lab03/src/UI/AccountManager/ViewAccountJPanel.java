@@ -2,6 +2,9 @@ package UI.AccountManager;
 
 import Model.Account;
 import Model.AccountDirectory;
+import java.awt.CardLayout;
+import java.awt.Component;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 public class ViewAccountJPanel extends javax.swing.JPanel {
@@ -20,6 +23,25 @@ public class ViewAccountJPanel extends javax.swing.JPanel {
         txtAccountNumber.setText(account.getAccountNumber());
         txtBankName.setText(account.getBankName());
         txtBalance.setText(String.valueOf(account.getBalance()));
+        setViewMode();
+    }
+
+    private void setViewMode() {
+        txtRoutingNumber.setEnabled(false);
+        txtAccountNumber.setEnabled(false);
+        txtBankName.setEnabled(false);
+        txtBalance.setEnabled(false);
+        btnUpdate.setEnabled(true);
+        btnSave.setEnabled(false);
+    }
+
+    private void setEditMode() {
+        txtRoutingNumber.setEnabled(true);
+        txtAccountNumber.setEnabled(true);
+        txtBankName.setEnabled(true);
+        txtBalance.setEnabled(true);
+        btnUpdate.setEnabled(false);
+        btnSave.setEnabled(true);
     }
 
     /**
@@ -147,15 +169,48 @@ public class ViewAccountJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
+        for (Component component : userProcessContainer.getComponents()) {
+            if (component instanceof ManageAccountsJPanel) {
+                ManageAccountsJPanel panel = (ManageAccountsJPanel) component;
+                panel.populateTable();
+            }
+        }
+        userProcessContainer.remove(this);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.previous(userProcessContainer);
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        // TODO add your handling code here:
+        String routingNumber = txtRoutingNumber.getText();
+        String accountNumber = txtAccountNumber.getText();
+        String bankName = txtBankName.getText();
+        String balanceText = txtBalance.getText();
+
+        if (routingNumber.isBlank() || accountNumber.isBlank()
+                || bankName.isBlank() || balanceText.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are required.");
+            return;
+        }
+
+        double balance;
+        try {
+            balance = Double.parseDouble(balanceText);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid balance.");
+            return;
+        }
+
+        account.setRoutingNumber(routingNumber);
+        account.setAccountNumber(accountNumber);
+        account.setBankName(bankName);
+        account.setBalance(balance);
+
+        JOptionPane.showMessageDialog(this, "Account updated successfully.");
+        setViewMode();
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
-        // TODO add your handling code here:
+        setEditMode();
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
