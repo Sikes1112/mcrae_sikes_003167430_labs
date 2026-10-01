@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+              <Component id="btnBack" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="348" max="-2" attributes="0"/>
+              <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
+              <EmptySpace pref="352" max="32767" attributes="0"/>
+          </Group>
+          <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="215" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="70" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                  <Component id="txtRoutingNumber" max="32767" attributes="0"/>
+                  <Component id="txtAccountNumber" max="32767" attributes="0"/>
+                  <Component id="txtBankName" max="32767" attributes="0"/>
+                  <Component id="txtBalance" min="-2" pref="168" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace pref="291" max="32767" attributes="0"/>
+          </Group>
+          <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="326" max="-2" attributes="0"/>
+              <Component id="btnSave" min="-2" pref="108" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="btnUpdate" min="-2" pref="108" max="-2" attributes="0"/>
+              <EmptySpace pref="296" max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btnBack" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0"><Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/><Component id="txtRoutingNumber" alignment="3" min="-2" max="-2" attributes="0"/></Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0"><Component id="jLabel3" alignment="3" min="-2" max="-2" attributes="0"/><Component id="txtAccountNumber" alignment="3" min="-2" max="-2" attributes="0"/></Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0"><Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/><Component id="txtBankName" alignment="3" min="-2" max="-2" attributes="0"/></Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0"><Component id="jLabel5" alignment="3" min="-2" max="-2" attributes="0"/><Component id="txtBalance" alignment="3" min="-2" max="-2" attributes="0"/></Group>
+              <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0"><Component id="btnSave" alignment="3" min="-2" max="-2" attributes="0"/><Component id="btnUpdate" alignment="3" min="-2" max="-2" attributes="0"/></Group>
+              <EmptySpace pref="287" max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JButton" name="btnBack"><Properties><Property name="text" type="java.lang.String" value="&lt;&lt;&lt; Back"/></Properties><Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBackActionPerformed"/></Events></Component>
+    <Component class="javax.swing.JLabel" name="jLabel1"><Properties><Property name="text" type="java.lang.String" value="View Account"/></Properties></Component>
+    <Component class="javax.swing.JLabel" name="jLabel2"><Properties><Property name="text" type="java.lang.String" value="Routing Number"/></Properties></Component>
+    <Component class="javax.swing.JLabel" name="jLabel3"><Properties><Property name="text" type="java.lang.String" value="Account Number"/></Properties></Component>
+    <Component class="javax.swing.JLabel" name="jLabel4"><Properties><Property name="text" type="java.lang.String" value="Bank Name:"/></Properties></Component>
+    <Component class="javax.swing.JLabel" name="jLabel5"><Properties><Property name="text" type="java.lang.String" value="Balance"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="txtRoutingNumber"><Properties><Property name="enabled" type="boolean" value="false"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="txtAccountNumber"><Properties><Property name="enabled" type="boolean" value="false"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="txtBankName"><Properties><Property name="enabled" type="boolean" value="false"/></Properties></Component>
+    <Component class="javax.swing.JTextField" name="txtBalance"><Properties><Property name="enabled" type="boolean" value="false"/></Properties></Component>
+    <Component class="javax.swing.JButton" name="btnSave"><Properties><Property name="text" type="java.lang.String" value="Save"/><Property name="enabled" type="boolean" value="false"/></Properties><Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSaveActionPerformed"/></Events></Component>
+    <Component class="javax.swing.JButton" name="btnUpdate"><Properties><Property name="text" type="java.lang.String" value="Update"/></Properties><Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnUpdateActionPerformed"/></Events></Component>
+  </SubComponents>
+</Form>
