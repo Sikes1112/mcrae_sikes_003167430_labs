@@ -1,8 +1,11 @@
 package UI.AccountManager;
 
+import Model.Account;
 import Model.AccountDirectory;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
 
 public class ManageAccountsJPanel extends javax.swing.JPanel {
 
@@ -13,6 +16,22 @@ public class ManageAccountsJPanel extends javax.swing.JPanel {
         initComponents();
         this.userProcessContainer = userProcessContainer;
         this.accountDirectory = accountDirectory;
+        populateTable();
+    }
+
+    public void populateTable() {
+        DefaultTableModel model = (DefaultTableModel) tblAccounts.getModel();
+        model.setRowCount(0);
+
+        for (int i = 0; i < accountDirectory.getAccounts().size(); i++) {
+            Account account = accountDirectory.getAccounts().get(i);
+            Object[] row = new Object[4];
+            row[0] = account.getBankName();
+            row[1] = account.getRoutingNumber();
+            row[2] = account;
+            row[3] = account.getBalance();
+            model.addRow(row);
+        }
     }
 
     /**
@@ -130,11 +149,35 @@ public class ManageAccountsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnViewDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewDetailsActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = tblAccounts.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select an account to view.");
+            return;
+        }
+
+        DefaultTableModel model = (DefaultTableModel) tblAccounts.getModel();
+        Account selectedAccount = (Account) model.getValueAt(selectedRow, 2);
+        ViewAccountJPanel panel = new ViewAccountJPanel(userProcessContainer, accountDirectory, selectedAccount);
+        userProcessContainer.add("ViewAccountJPanel", panel);
+        CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+        layout.next(userProcessContainer);
     }//GEN-LAST:event_btnViewDetailsActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = tblAccounts.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select an account to delete.");
+            return;
+        }
+
+        DefaultTableModel model = (DefaultTableModel) tblAccounts.getModel();
+        Account selectedAccount = (Account) model.getValueAt(selectedRow, 2);
+        int result = JOptionPane.showConfirmDialog(this, "Delete the selected account?",
+                "Delete Account", JOptionPane.YES_NO_OPTION);
+        if (result == JOptionPane.YES_OPTION) {
+            accountDirectory.deleteAccount(selectedAccount);
+            populateTable();
+        }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

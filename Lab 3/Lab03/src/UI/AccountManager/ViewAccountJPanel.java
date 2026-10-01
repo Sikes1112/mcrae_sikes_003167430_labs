@@ -1,9 +1,25 @@
 package UI.AccountManager;
 
+import Model.Account;
+import Model.AccountDirectory;
+import javax.swing.JPanel;
+
 public class ViewAccountJPanel extends javax.swing.JPanel {
 
-    public ViewAccountJPanel() {
+    private JPanel userProcessContainer;
+    private AccountDirectory accountDirectory;
+    private Account account;
+
+    public ViewAccountJPanel(JPanel userProcessContainer, AccountDirectory accountDirectory, Account account) {
         initComponents();
+        this.userProcessContainer = userProcessContainer;
+        this.accountDirectory = accountDirectory;
+        this.account = account;
+
+        txtRoutingNumber.setText(account.getRoutingNumber());
+        txtAccountNumber.setText(account.getAccountNumber());
+        txtBankName.setText(account.getBankName());
+        txtBalance.setText(String.valueOf(account.getBalance()));
     }
 
     /**
