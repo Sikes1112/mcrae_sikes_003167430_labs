@@ -1,7 +1,9 @@
 package UI.AccountManager;
 
+import Model.Account;
 import Model.AccountDirectory;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 public class CreateAccountJPanel extends javax.swing.JPanel {
@@ -115,7 +117,33 @@ public class CreateAccountJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
-        // TODO add your handling code here:
+        String routingNumber = txtRoutingNumber.getText();
+        String accountNumber = txtAccountNumber.getText();
+        String bankName = txtBankName.getText();
+        String balanceText = txtBalance.getText();
+
+        if (routingNumber.isBlank() || accountNumber.isBlank()
+                || bankName.isBlank() || balanceText.isBlank()) {
+            JOptionPane.showMessageDialog(this, "All fields are required.");
+            return;
+        }
+
+        double balance;
+
+        try {
+            balance = Double.parseDouble(balanceText);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid balance.");
+            return;
+        }
+
+        Account account = accountDirectory.addNewAccount();
+        account.setRoutingNumber(routingNumber);
+        account.setAccountNumber(accountNumber);
+        account.setBankName(bankName);
+        account.setBalance(balance);
+
+        JOptionPane.showMessageDialog(this, "Account created successfully.");
     }//GEN-LAST:event_btnCreateActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
