@@ -28,7 +28,15 @@ public class ManageProductCatalogJPanel extends javax.swing.JPanel {
         initComponents();
         this.workArea = workArea;
         this.supplier = supplier;
-       
+
+        if (supplier.getLogoImage() != null) {
+            imgLogo.setText("");
+            imgLogo.setIcon(supplier.getLogoImage());
+        } else {
+            imgLogo.setIcon(null);
+            imgLogo.setText("<No Image>");
+        }
+
         refreshTable();
     }
 
@@ -157,7 +165,18 @@ public class ManageProductCatalogJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
         // TODO add your handling code here:
-        
+        int selectedRow = tblProducts.getSelectedRow();
+
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a product first", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Product product = (Product) tblProducts.getValueAt(selectedRow, 0);
+        ViewProductDetailJPanel viewProductDetailJPanel = new ViewProductDetailJPanel(workArea, product);
+        workArea.add("ViewProductDetailJPanel", viewProductDetailJPanel);
+        CardLayout layout = (CardLayout) workArea.getLayout();
+        layout.next(workArea);
     }//GEN-LAST:event_btnViewActionPerformed
 
     private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
@@ -169,12 +188,24 @@ public class ManageProductCatalogJPanel extends javax.swing.JPanel {
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        
+        SearchForProductJPanel searchForProductJPanel = new SearchForProductJPanel(workArea, supplier);
+        workArea.add("SearchForProductJPanel", searchForProductJPanel);
+        CardLayout layout = (CardLayout) workArea.getLayout();
+        layout.next(workArea);
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
-        
+        int selectedRow = tblProducts.getSelectedRow();
+
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a product first", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Product product = (Product) tblProducts.getValueAt(selectedRow, 0);
+        supplier.getProductCatalog().removeProduct(product);
+        refreshTable();
     }//GEN-LAST:event_btnDeleteActionPerformed
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCreate;

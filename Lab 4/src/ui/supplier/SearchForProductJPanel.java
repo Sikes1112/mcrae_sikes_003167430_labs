@@ -8,6 +8,7 @@ package ui.supplier;
 import model.Product;
 import model.Supplier;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 
@@ -103,8 +104,27 @@ public class SearchForProductJPanel extends javax.swing.JPanel {
 
     private void searchButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchButtonActionPerformed
         // TODO add your handling code here:
-        
-        
+        int productId;
+
+        try {
+            productId = Integer.parseInt(idField.getText());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid Product ID", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Product product = supplier.getProductCatalog().searchProduct(productId);
+
+        if (product == null) {
+            JOptionPane.showMessageDialog(this, "Product not found", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        workArea.remove(this);
+        ViewProductDetailJPanel viewProductDetailJPanel = new ViewProductDetailJPanel(workArea, product);
+        workArea.add("ViewProductDetailJPanel", viewProductDetailJPanel);
+        CardLayout layout = (CardLayout) workArea.getLayout();
+        layout.next(workArea);
 }//GEN-LAST:event_searchButtonActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
