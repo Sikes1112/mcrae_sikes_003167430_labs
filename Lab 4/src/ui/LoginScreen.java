@@ -35,6 +35,7 @@ public class LoginScreen extends javax.swing.JPanel {
         
         populateRoleCombo();
         populateSupplierCombo();
+        updateSupplierVisibility();
     }
 
     /**
@@ -134,9 +135,23 @@ public class LoginScreen extends javax.swing.JPanel {
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
         // TODO add your handling code here:
-        
-        
-        
+        Object selectedRole = cmbRoles.getSelectedItem();
+
+        if (selectedRole instanceof SupplierWorkAreaJPanel) {
+            selectedSupplier = (Supplier) cmbSuppliers.getSelectedItem();
+
+            if (selectedSupplier == null) {
+                JOptionPane.showMessageDialog(this, "Please select a supplier first", "Warning", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            selectedRole = new SupplierWorkAreaJPanel(mainWorkArea, selectedSupplier);
+        }
+
+        JPanel selectedWorkArea = (JPanel) selectedRole;
+        mainWorkArea.add("WorkArea", selectedWorkArea);
+        CardLayout layout = (CardLayout) mainWorkArea.getLayout();
+        layout.next(mainWorkArea);
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void cmbRolesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRolesActionPerformed
@@ -155,20 +170,23 @@ public class LoginScreen extends javax.swing.JPanel {
     // End of variables declaration//GEN-END:variables
 
     private void populateRoleCombo() {
-        
-      
+        cmbRoles.removeAllItems();
+        cmbRoles.addItem(new AdminWorkAreaJPanel(mainWorkArea, supplierDirectory));
+        cmbRoles.addItem(new SupplierWorkAreaJPanel(mainWorkArea, null));
 
     }
 
     public void populateSupplierCombo() {
-       
-     
-       
+        cmbSuppliers.removeAllItems();
+
+        for (Supplier supplier : supplierDirectory.getSupplierList()) {
+            cmbSuppliers.addItem(supplier);
+        }
     }
 
     private void updateSupplierVisibility() {
-        
-        
-         //To change body of generated methods, choose Tools | Templates.
+        boolean supplierSelected = cmbRoles.getSelectedItem() instanceof SupplierWorkAreaJPanel;
+        lblSupplier.setVisible(supplierSelected);
+        cmbSuppliers.setVisible(supplierSelected);
     }
 }

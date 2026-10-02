@@ -46,8 +46,12 @@ public class AddSupplier extends javax.swing.JPanel {
         initComponents();
         this.workArea = workArea;
         this.supplierDirectory = supplierDirectory;
-        
-    
+
+        FileFilter pngFilter = new FileNameExtensionFilter("PNG Images", "png");
+        FileFilter jpegFilter = new FileNameExtensionFilter("JPEG Images", "jpg", "jpeg");
+        fileChooser.addChoosableFileFilter(pngFilter);
+        fileChooser.addChoosableFileFilter(jpegFilter);
+        fileChooser.setFileFilter(pngFilter);
     }
 
     /** This method is called from within the constructor to
@@ -200,15 +204,36 @@ public class AddSupplier extends javax.swing.JPanel {
 
     private void btnAttachActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAttachActionPerformed
         // TODO add your handling code here:
-        
-        
+        int returnValue = fileChooser.showOpenDialog(this);
+
+        if (returnValue == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+
+            try {
+                URL imageUrl = selectedFile.toURI().toURL();
+                ImageIcon imageIcon = new ImageIcon(imageUrl);
+
+                if (imageIcon.getIconWidth() <= 0 || imageIcon.getIconHeight() <= 0) {
+                    JOptionPane.showMessageDialog(this, "Unable to load the selected image", "Warning", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
+                Image scaledImage = imageIcon.getImage().getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+                logoImage = new ImageIcon(scaledImage);
+                imgLogo.setText("");
+                imgLogo.setIcon(logoImage);
+            } catch (MalformedURLException ex) {
+                Logger.getLogger(AddSupplier.class.getName()).log(Level.SEVERE, null, ex);
+                JOptionPane.showMessageDialog(this, "Unable to load the selected image", "Warning", JOptionPane.WARNING_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_btnAttachActionPerformed
 
     private void btnRemoveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveActionPerformed
         // TODO add your handling code here:
-        
-  
-        
+        logoImage = null;
+        imgLogo.setIcon(null);
+        imgLogo.setText("<No Image>");
     }//GEN-LAST:event_btnRemoveActionPerformed
 
       
