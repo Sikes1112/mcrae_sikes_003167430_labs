@@ -27,4 +27,13 @@ public class AccountDirectory {
     public void deleteAccount(Account account) {
         accounts.remove(account);
     }
+
+    public Account searchAccount(String accountNumber) {
+        for (Account account : accounts) {
+            if (account.getAccountNumber().contains(accountNumber)) {
+                return account;
+            }
+        }
+        return null;
+    }
 }

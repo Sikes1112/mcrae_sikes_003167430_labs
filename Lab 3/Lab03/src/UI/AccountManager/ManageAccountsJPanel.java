@@ -145,7 +145,21 @@ public class ManageAccountsJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+        String searchText = txtSearch.getText();
+        if (searchText.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Please enter an account number.");
+            return;
+        }
+
+        Account account = accountDirectory.searchAccount(searchText);
+        if (account != null) {
+            ViewAccountJPanel panel = new ViewAccountJPanel(userProcessContainer, accountDirectory, account);
+            userProcessContainer.add("ViewAccountJPanel", panel);
+            CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+            layout.next(userProcessContainer);
+        } else {
+            JOptionPane.showMessageDialog(this, "Account not found.");
+        }
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnViewDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewDetailsActionPerformed
