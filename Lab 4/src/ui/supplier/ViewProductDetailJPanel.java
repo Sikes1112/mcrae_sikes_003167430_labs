@@ -225,30 +225,76 @@ public class ViewProductDetailJPanel extends javax.swing.JPanel {
     
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         // TODO add your handling code here:
-        
-        
+        int price;
+
+        try {
+            price = Integer.parseInt(txtPrice.getText());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid price", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        product.setName(txtName.getText());
+        product.setPrice(price);
+        saveFeatures();
+
+        txtName.setEditable(false);
+        txtPrice.setEditable(false);
+        txtId.setEditable(false);
+        tblFeatures.setEnabled(false);
+        btnAddFeature.setEnabled(false);
+        btnRemoveFeature.setEnabled(false);
+        btnSave.setEnabled(false);
+
+        JOptionPane.showMessageDialog(this, "Product successfully updated", "Information", JOptionPane.INFORMATION_MESSAGE);
+        refreshTable();
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void saveFeatures() {
-       
+        if (tblFeatures.isEditing()) {
+            tblFeatures.getCellEditor().stopCellEditing();
+        }
+
+        for (int i = 0; i < product.getFeatures().size(); i++) {
+            Feature feature = product.getFeatures().get(i);
+            feature.setFeatureName(String.valueOf(tblFeatures.getValueAt(i, 0)));
+            feature.setValue(tblFeatures.getValueAt(i, 1));
+        }
     }
 
     private void btnAddFeatureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddFeatureActionPerformed
         // TODO add your handling code here:
-
-        
-       
+        saveFeatures();
+        product.addFeature("New Feature", "New Value");
+        refreshTable();
     }//GEN-LAST:event_btnAddFeatureActionPerformed
 
     private void btnRemoveFeatureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveFeatureActionPerformed
         // TODO add your handling code here:
+        int selectedRow = tblFeatures.getSelectedRow();
 
-       
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a feature first", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        saveFeatures();
+        Feature feature = product.getFeatures().get(selectedRow);
+        product.removeFeature(feature);
+        refreshTable();
     }//GEN-LAST:event_btnRemoveFeatureActionPerformed
 
     public void refreshTable() {
 
-        
+        DefaultTableModel model = (DefaultTableModel) tblFeatures.getModel();
+        model.setRowCount(0);
+
+        for (Feature feature : product.getFeatures()) {
+            Object row[] = new Object[2];
+            row[0] = feature.getFeatureName();
+            row[1] = feature.getValue() == null ? "" : feature.getValue();
+            model.addRow(row);
+        }
     }
 
 
