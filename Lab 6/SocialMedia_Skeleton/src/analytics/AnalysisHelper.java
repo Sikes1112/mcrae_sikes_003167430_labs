@@ -9,7 +9,7 @@ import model.Comment;
 import model.Post;
 import model.User;
 
-/** Answers social-media analytics questions using the starter data model. */
+/** Answers the seven social-media analytics questions using the starter data model. */
 public class AnalysisHelper {
 
     // Q1: Average likes per comment (not rounded to a whole number).
@@ -72,6 +72,30 @@ public class AnalysisHelper {
             commentCounts.put(userId, countFor(commentCounts, userId) + 1);
         }
         printLowestUsers("Q5 - Five least-active users by comments:", commentCounts, "comments");
+    }
+
+    // Q6 and Q7: Total activity = posts + authored comments + likes on those comments.
+    public void getLeastAndMostActiveUsersOverall() {
+        Map<Integer, Integer> totals = new HashMap<Integer, Integer>();
+        for (Comment comment : DataStore.getInstance().getComments().values()) {
+            int userId = comment.getUserId();
+            totals.put(userId, countFor(totals, userId) + 1 + comment.getLikes());
+        }
+        for (Post post : DataStore.getInstance().getPosts().values()) {
+            int userId = post.getUserId();
+            totals.put(userId, countFor(totals, userId) + 1);
+        }
+
+        ArrayList<User> users = sortedUsers(totals);
+        System.out.println("Q6 - Five least-active users overall:");
+        for (int i = 0; i < Math.min(5, users.size()); i++) {
+            printUser(users.get(i), totals, "total activity");
+        }
+
+        System.out.println("Q7 - Five most-active users overall:");
+        for (int i = users.size() - 1; i >= Math.max(0, users.size() - 5); i--) {
+            printUser(users.get(i), totals, "total activity");
+        }
     }
 
     private int countFor(Map<Integer, Integer> counts, int userId) {
