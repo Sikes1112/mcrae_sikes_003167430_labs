@@ -93,7 +93,11 @@ public class SocialMedia_Main {
     }
     
     private void runAnalysis(){
-        // TODO
-        helper.getAverageLikesPerComments();
+        helper.getAverageLikesPerComments();          // Q1
+        helper.getPostWithMostLikedComment();        // Q2
+        helper.getPostWithMostComments();            // Q3
+        helper.getLeastActiveUsersByPosts();         // Q4
+        helper.getLeastActiveUsersByComments();      // Q5
+        helper.getLeastAndMostActiveUsersOverall();  // Q6 and Q7
     }
 }
